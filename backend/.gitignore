@@ -1,0 +1,53 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+env/
+.venv/
+.env/
+ENV/
+
+# ── Environment / secrets ────────────────────────────────
+.env
+.env.*
+*.env
+secrets.json
+
+# ── Flask / SQLAlchemy ───────────────────────────────────
+instance/
+*.sqlite3
+*.db
+
+# ── Logs ─────────────────────────────────────────────────
+*.log
+output.log
+logs/
+
+# ── IDEs ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS files ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Qodo / AI tools ──────────────────────────────────────
+.qodo/
+
+# ── Misc ─────────────────────────────────────────────────
+*.bak
+*.tmp
+*.orig

@@ -1,0 +1,121 @@
+/* src/styles/CreateRequest.css */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cr-root { font-family: 'DM Sans', sans-serif; background: #f0f4f9; min-height: 100vh; color: #0d1f3c; }
+
+/* ── TOPBAR ──────────────────────────────────────────────────────────────── */
+.cr-topbar {
+  background: #1a56db; display: flex; align-items: center; gap: 16px;
+  padding: 0 20px; height: 60px;
+  box-shadow: 0 2px 10px rgba(26,86,219,0.35);
+  position: sticky; top: 0; z-index: 10;
+}
+.cr-back {
+  background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
+  color: #fff; padding: 7px 14px; border-radius: 8px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; transition: background 0.15s;
+}
+.cr-back:hover { background: rgba(255,255,255,0.25); }
+.cr-topbar-title { font-family: 'Sora', sans-serif; font-size: 17px; font-weight: 800; color: #fff; }
+
+/* ── PAGE WRAPPER ────────────────────────────────────────────────────────── */
+.cr-page { max-width: 600px; margin: 0 auto; padding: 28px 20px 80px; }
+
+/* ── QUOTA BANNER ────────────────────────────────────────────────────────── */
+.cr-quota {
+  background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 10px;
+  padding: 11px 16px; font-size: 13px; font-weight: 600; color: #1d4ed8;
+  margin-bottom: 16px;
+}
+.cr-quota-full { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
+.cr-upgrade-link { cursor: pointer; text-decoration: underline; font-weight: 700; }
+
+/* ── GPS INDICATOR ───────────────────────────────────────────────────────── */
+/* Shows real-time location capture status above the form */
+.cr-gps {
+  display: flex; align-items: center; gap: 10px;
+  border-radius: 10px; padding: 11px 15px;
+  font-size: 13px; font-weight: 600;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+/* Fetching — blue/neutral */
+.cr-gps-fetching {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  color: #1d4ed8;
+}
+.cr-gps-spin { font-size: 15px; animation: crSpin 1.2s linear infinite; display: inline-block; }
+@keyframes crSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* OK — green */
+.cr-gps-ok {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #15803d;
+}
+
+/* Denied / unavailable — amber warning */
+.cr-gps-warn {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  color: #92400e;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Retry button inside warning */
+.cr-gps-retry {
+  background: #f59e0b; color: #fff;
+  border: none; border-radius: 6px;
+  padding: 4px 11px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: 'DM Sans', sans-serif;
+  transition: background 0.15s; white-space: nowrap;
+}
+.cr-gps-retry:hover { background: #d97706; }
+
+/* ── ALERTS ──────────────────────────────────────────────────────────────── */
+.cr-error   { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.cr-success { background: #f0fdf4; border: 1px solid #86efac; color: #16a34a; border-radius: 10px; padding: 11px 14px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+
+/* ── FORM ────────────────────────────────────────────────────────────────── */
+.cr-form {
+  background: #fff; border-radius: 20px; padding: 28px;
+  display: flex; flex-direction: column; gap: 18px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06); border: 1.5px solid #e2e8f0;
+}
+
+.cr-field   { display: flex; flex-direction: column; gap: 6px; }
+.cr-field label { font-size: 13px; font-weight: 700; color: #374151; }
+.cr-field input,
+.cr-field select,
+.cr-field textarea {
+  padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px;
+  font-size: 14px; font-family: 'DM Sans', sans-serif; color: #0d1f3c;
+  outline: none; transition: border-color 0.15s; width: 100%;
+}
+.cr-field input:focus,
+.cr-field select:focus,
+.cr-field textarea:focus { border-color: #1a56db; }
+.cr-field textarea { resize: vertical; min-height: 100px; }
+.cr-field input:disabled,
+.cr-field select:disabled,
+.cr-field textarea:disabled { background: #f8fafc; color: #94a3b8; cursor: not-allowed; }
+
+.cr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── SUBMIT BUTTON ───────────────────────────────────────────────────────── */
+.cr-btn {
+  padding: 13px; background: #1a56db; color: #fff; border: none;
+  border-radius: 12px; font-size: 15px; font-weight: 700;
+  font-family: 'DM Sans', sans-serif; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(26,86,219,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cr-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(26,86,219,0.4); }
+.cr-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+@media (max-width: 480px) { .cr-row { grid-template-columns: 1fr; } }

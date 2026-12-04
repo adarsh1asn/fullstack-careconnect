@@ -1,0 +1,69 @@
+/* ── Add these styles to your src/index.css or App.css ── */
+
+/* Subscription banner in Dashboard */
+.sub-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border: 1.5px solid #e2e8f0;
+  border-radius: 14px; padding: 14px 20px;
+  margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+}
+.sub-banner-left  { display: flex; align-items: center; gap: 12px; }
+.sub-banner-emoji { font-size: 28px; }
+.sub-banner-plan  { font-size: 14px; font-weight: 800; }
+.sub-banner-usage { font-size: 12px; color: #64748b; margin-top: 2px; }
+.sub-banner-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sub-progress-wrap { width: 120px; }
+.sub-progress-bar  { height: 7px; background: #e2e8f0; border-radius: 10px; overflow: hidden; }
+.sub-progress-fill { height: 100%; border-radius: 10px; transition: width 0.4s; }
+.sub-upgrade-btn {
+  background: #1a56db; color: #fff;
+  border: none; border-radius: 8px;
+  padding: 7px 14px; font-size: 12px; font-weight: 700;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.15s;
+}
+.sub-upgrade-btn:hover { background: #1648c0; }
+
+/* Plan pill in topbar */
+.sub-pill {
+  padding: 5px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 800; cursor: pointer;
+  transition: opacity 0.2s; white-space: nowrap;
+}
+.sub-pill:hover { opacity: 0.8; }
+
+/* Topbar right section */
+.topbar-right {
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Locked service cards */
+.service-card-locked {
+  opacity: 0.65;
+  position: relative;
+  cursor: pointer;
+}
+.service-lock-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: #1a56db; color: #fff;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 10px;
+}
+.service-lock-note {
+  font-size: 11px; color: #1a56db; font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: #f1f5f9;
+  border: 1.5px solid #e2e8f0;
+  color: #374151;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-secondary:hover { background: #e2e8f0; }

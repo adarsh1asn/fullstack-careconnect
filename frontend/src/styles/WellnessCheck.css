@@ -1,0 +1,96 @@
+/* src/styles/WellnessCheck.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.wc-root { min-height: 100vh; background: #f1f5f9; font-family: 'Inter', sans-serif; color: #1e293b; }
+
+/* ── Topbar ── */
+.wc-topbar { height: 52px; background: linear-gradient(90deg,#1e3a8a,#1d4ed8); display: flex; align-items: center; padding: 0 18px; gap: 14px; }
+.wc-back { background: rgba(255,255,255,.15); border: none; color: #fff; border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.wc-back:hover { background: rgba(255,255,255,.25); }
+.wc-topbar-title { color: #fff; font-size: 15px; font-weight: 800; }
+
+/* ── Page ── */
+.wc-page { max-width: 1100px; margin: 0 auto; padding: 20px 18px 60px; display: flex; flex-direction: column; gap: 18px; }
+
+/* ── Hero ── */
+.wc-hero { background: linear-gradient(135deg,#1e3a8a,#1d4ed8); border-radius: 16px; padding: 24px 28px; display: flex; align-items: center; gap: 20px; color: #fff; }
+.wc-hero-icon { font-size: 48px; line-height: 1; flex-shrink: 0; }
+.wc-hero-text h2 { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+.wc-hero-text p  { font-size: 13px; color: rgba(255,255,255,.82); line-height: 1.6; }
+
+/* ── Stats ── */
+.wc-stats { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; }
+.wc-stat { background: #fff; border-radius: 14px; padding: 16px; text-align: center; border: 1px solid #e2e8f0; }
+.wc-stat-val { font-size: 28px; font-weight: 900; color: #1d4ed8; margin-bottom: 4px; }
+.wc-stat-lbl { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: .6px; }
+.wc-stat-green .wc-stat-val { color: #16a34a; }
+.wc-stat-yellow .wc-stat-val { color: #d97706; }
+.wc-stat-red .wc-stat-val { color: #dc2626; }
+.wc-stat-orange .wc-stat-val { color: #ea580c; }
+
+/* ── Messages ── */
+.wc-error   { background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+.wc-success { background: #f0fdf4; border: 1px solid #86efac; color: #16a34a; border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+
+/* ── Grid ── */
+.wc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.wc-left, .wc-right { display: flex; flex-direction: column; gap: 14px; }
+
+/* ── Cards ── */
+.wc-card { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(0,0,0,.05); display: flex; flex-direction: column; gap: 12px; }
+.wc-card-logs { height: 100%; }
+.wc-card-sim { border: 2px solid #ede9fe; }
+.wc-card-title { font-size: 14px; font-weight: 800; color: #1e293b; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wc-card-desc  { font-size: 12px; color: #64748b; line-height: 1.6; }
+.wc-twilio-note { font-size: 11px; color: #94a3b8; background: #f8fafc; border-radius: 8px; padding: 8px 12px; }
+
+/* ── Buttons ── */
+.wc-btn { padding: 11px 20px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all .15s; width: 100%; }
+.wc-btn:disabled { opacity: .5; cursor: not-allowed; }
+.wc-btn-blue   { background: linear-gradient(90deg,#1d4ed8,#3b82f6); color: #fff; box-shadow: 0 3px 12px rgba(29,78,216,.3); }
+.wc-btn-purple { background: linear-gradient(90deg,#7c3aed,#8b5cf6); color: #fff; box-shadow: 0 3px 12px rgba(124,58,237,.3); }
+.wc-btn:hover:not(:disabled) { transform: translateY(-1px); opacity: .9; }
+.wc-refresh-btn { background: #f1f5f9; border: none; border-radius: 7px; padding: 5px 10px; font-size: 14px; cursor: pointer; color: #64748b; transition: all .15s; }
+.wc-refresh-btn:hover { background: #e2e8f0; }
+
+/* ── Simulator ── */
+.wc-sim-input { width: 100%; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-family: inherit; color: #1e293b; resize: vertical; outline: none; transition: border .15s; }
+.wc-sim-input:focus { border-color: #8b5cf6; }
+.wc-sim-result { border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.wc-sim-alert { background: #fef2f2; border: 1.5px solid #fca5a5; }
+.wc-sim-ok    { background: #f0fdf4; border: 1.5px solid #86efac; }
+.wc-sim-result-header { display: flex; align-items: center; gap: 10px; }
+.wc-sim-sentiment-icon  { font-size: 24px; line-height: 1; }
+.wc-sim-sentiment-label { font-size: 13px; font-weight: 800; }
+.wc-sim-keywords  { font-size: 12px; color: #64748b; }
+.wc-sim-alert-msg { font-size: 12px; color: #dc2626; font-weight: 600; line-height: 1.5; }
+.wc-sim-ok-msg    { font-size: 12px; color: #16a34a; font-weight: 600; }
+
+/* ── Logs ── */
+.wc-loading { color: #94a3b8; font-size: 12px; text-align: center; padding: 24px; }
+.wc-empty   { color: #94a3b8; font-size: 13px; text-align: center; padding: 32px 16px; }
+.wc-logs    { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
+.wc-log-item { background: #f8fafc; border-radius: 10px; padding: 12px 14px; border: 1px solid #e2e8f0; }
+.wc-log-header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.wc-log-icon { font-size: 16px; }
+.wc-log-sentiment { font-size: 11px; font-weight: 800; letter-spacing: .5px; }
+.wc-log-alert-badge { font-size: 9px; font-weight: 800; background: #fef2f2; color: #dc2626; border: 1px solid #fca5a5; border-radius: 20px; padding: 2px 8px; }
+.wc-log-time { font-size: 10px; color: #94a3b8; margin-left: auto; }
+.wc-log-speech { font-size: 12px; color: #475569; font-style: italic; margin-bottom: 5px; line-height: 1.5; }
+.wc-log-keywords { font-size: 11px; color: #dc2626; font-weight: 600; margin-bottom: 5px; }
+.wc-log-status { margin-top: 4px; }
+.wc-status-badge { font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 20px; text-transform: uppercase; }
+.wc-status-completed { background: #dcfce7; color: #15803d; }
+.wc-status-pending   { background: #fef3c7; color: #d97706; }
+.wc-status-calling   { background: #dbeafe; color: #1d4ed8; }
+.wc-status-in-call   { background: #ede9fe; color: #7c3aed; }
+.wc-status-failed    { background: #fef2f2; color: #dc2626; }
+
+@media (max-width: 768px) {
+  .wc-stats { grid-template-columns: repeat(3,1fr); }
+  .wc-grid  { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .wc-stats { grid-template-columns: repeat(2,1fr); }
+}
